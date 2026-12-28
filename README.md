@@ -34,3 +34,9 @@ Support desk. Decision records: whoever signed them.
 ---
 
 Exported 2026-10-04 from the `support` repo, `apps/kb/` → `src/`.
+
+## S01E03 additions
+
+- `src/routes/kb/incidents/4471-split/+page.svx` records the two causes found in ticket #4471 and their engineering outcomes.
+- `dist/kb/incidents/4471-split/index.html` is the rendered page for the desk.
+- GitHub issues #1 and #2 split the 412 unique reports by cause (379 parser, 33 booking-v3 hint).

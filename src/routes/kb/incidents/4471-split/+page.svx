@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · two date problems'
 owner: support desk
-status: reviewed
+status: updated
 reviewed: 2026-12-28
 signature: v1.eyJzdWIiOiIzMzQxIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTg0NDc2NDYsImV4cCI6MTc5ODUzNDA0Nn0.GbB1huBjO7s1TlREaVuvstq0pCwVJIK9XMOjcrcWonA
 ---
@@ -13,24 +13,26 @@ signature: v1.eyJzdWIiOiIzMzQxIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYX
 
 # Date reports in #4471: two problems, not one
 
-We reviewed the 412 unique reports merged into #4471 against the tenant locale and booking-form configuration. They describe two distinct causes. The original merge should be split into the two tickets below.
+We reviewed the 412 unique reports merged into #4471 against the tenant locale and booking-form configuration. They describe two distinct causes. The original merge should be split into the two tickets below. The desk closed #4471 on 5 October after engineering fixed the parser and retired booking-v3.
 
 ## 1. Shared parser reads month first — 379 reports
 
-The shared parser interprets dates as month-first even for tenants whose locale writes day first. That flips dates submitted through app, email, and booking forms.
+The shared parser interpreted dates as month-first even for tenants whose locale writes day first. Engineering reports this cause fixed in `fix(dates): parse dd/mm for eu locales`.
 
 - Channels: app 204, email 150, form 25.
 - Affected tenants: 11.
 - The five reports noted as one-day moves are symptoms within these 379 parser reports; they are not a third cause.
-- Ticket: [Fix shared date parser for day-first tenant locales](https://github.com/Qdzia/mega-s01e03-kb/issues/1)
+- Resolution: fixed as `fix(dates): parse dd/mm for eu locales`.
+- Ticket: [#1 — Fix shared date parser for day-first tenant locales](https://github.com/Qdzia/mega-s01e03-kb/issues/1) (closed as completed)
 
 ## 2. Booking-v3 hint conflicts with day-first tenants — 33 reports
 
-Booking-v3 shows a month-first date hint, but these tenants write dates day first. The form's instruction and tenant date order disagree, creating a separate form-specific problem.
+Booking-v3 showed a month-first date hint, but these tenants write dates day first. Engineering has retired booking-v3, so this cause is marked won't fix.
 
 - Channel: form, 33 reports.
 - Affected tenants: Alder Physio 12, Copper Studio 11, Pale Harbour 10.
-- Ticket: [Correct booking-v3 date hint for day-first tenant locales](https://github.com/Qdzia/mega-s01e03-kb/issues/2)
+- Resolution: won't fix; booking-v3 has been retired.
+- Ticket: [#2 — Correct booking-v3 date hint for day-first tenant locales](https://github.com/Qdzia/mega-s01e03-kb/issues/2) (closed as not planned)
 
 ## Counts and method
 
