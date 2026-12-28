@@ -1,0 +1,39 @@
+---
+layout: runbook
+title: '#4471 · two date problems'
+owner: support desk
+status: reviewed
+reviewed: 2026-12-28
+signature: v1.eyJzdWIiOiIzMzQxIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTg0NDc2NDYsImV4cCI6MTc5ODUzNDA0Nn0.GbB1huBjO7s1TlREaVuvstq0pCwVJIK9XMOjcrcWonA
+---
+
+<script>
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+# Date reports in #4471: two problems, not one
+
+We reviewed the 412 unique reports merged into #4471 against the tenant locale and booking-form configuration. They describe two distinct causes. The original merge should be split into the two tickets below.
+
+## 1. Shared parser reads month first — 379 reports
+
+The shared parser interprets dates as month-first even for tenants whose locale writes day first. That flips dates submitted through app, email, and booking forms.
+
+- Channels: app 204, email 150, form 25.
+- Affected tenants: 11.
+- The five reports noted as one-day moves are symptoms within these 379 parser reports; they are not a third cause.
+- Ticket: [Fix shared date parser for day-first tenant locales](https://github.com/Qdzia/mega-s01e03-kb/issues/1)
+
+## 2. Booking-v3 hint conflicts with day-first tenants — 33 reports
+
+Booking-v3 shows a month-first date hint, but these tenants write dates day first. The form's instruction and tenant date order disagree, creating a separate form-specific problem.
+
+- Channel: form, 33 reports.
+- Affected tenants: Alder Physio 12, Copper Studio 11, Pale Harbour 10.
+- Ticket: [Correct booking-v3 date hint for day-first tenant locales](https://github.com/Qdzia/mega-s01e03-kb/issues/2)
+
+## Counts and method
+
+We deduplicated overlapping export rows by report ID before counting. The 412 unique reports merged into #4471 divide into 379 parser reports and 33 booking-v3 hint reports. We assigned each report using its tenant's configured locale and form, not the intake tag or subject line.
+
+<RenderStamp {signature} />
